@@ -1,0 +1,145 @@
+.button {
+
+    border: none;
+
+    outline: none;
+
+    cursor: pointer;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    transition: .3s ease;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    font-family: inherit;
+
+}
+
+.button:hover {
+
+    transform: translateY(-2px);
+
+}
+
+.button:disabled {
+
+    opacity: .6;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+.button-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+/* Variants */
+
+.primary {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+.primary:hover {
+
+    background: #4f46e5;
+
+}
+
+.secondary {
+
+    background: white;
+
+    color: var(--dark);
+
+    border: 2px solid var(--border);
+
+}
+
+.secondary:hover {
+
+    border-color: var(--primary);
+
+    color: var(--primary);
+
+}
+
+.success {
+
+    background: #22c55e;
+
+    color: white;
+
+}
+
+.success:hover {
+
+    background: #16a34a;
+
+}
+
+.danger {
+
+    background: #ef4444;
+
+    color: white;
+
+}
+
+.danger:hover {
+
+    background: #dc2626;
+
+}
+
+/* Sizes */
+
+.small {
+
+    padding: 10px 18px;
+
+    font-size: 14px;
+
+}
+
+.medium {
+
+    padding: 14px 24px;
+
+    font-size: 16px;
+
+}
+
+.large {
+
+    padding: 18px 34px;
+
+    font-size: 18px;
+
+}
+
+.full-width {
+
+    width: 100%;
+
+}

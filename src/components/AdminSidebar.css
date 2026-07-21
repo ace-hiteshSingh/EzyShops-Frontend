@@ -1,0 +1,41 @@
+.admin-sidebar {
+
+  width: 240px;
+
+  min-height: 100vh;
+
+  background: #1f2937;
+
+  color: white;
+
+  padding: 30px 20px;
+
+}
+
+.admin-sidebar h2 {
+
+  margin-bottom: 40px;
+
+}
+
+.admin-sidebar a {
+
+  display: block;
+
+  color: white;
+
+  text-decoration: none;
+
+  padding: 12px;
+
+  border-radius: 8px;
+
+  margin-bottom: 10px;
+
+}
+
+.admin-sidebar a.active {
+
+  background: #2563eb;
+
+}

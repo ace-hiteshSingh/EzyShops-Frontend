@@ -1,0 +1,133 @@
+.categories-page {
+
+    min-height: 100vh;
+
+    padding: 80px 0;
+
+    background: var(--background);
+
+}
+
+.categories-header {
+
+    text-align: center;
+
+    margin-bottom: 50px;
+
+}
+
+.categories-header h1 {
+
+    font-size: 48px;
+
+    color: var(--dark);
+
+    margin-bottom: 15px;
+
+}
+
+.categories-header p {
+
+    color: var(--gray);
+
+    font-size: 18px;
+
+}
+
+.category-buttons {
+
+    width: min(1400px, 90%);
+
+    margin: 0 auto 50px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 18px;
+
+    flex-wrap: wrap;
+
+}
+
+.category-buttons button {
+
+    padding: 14px 26px;
+
+    border: 2px solid var(--border);
+
+    border-radius: 50px;
+
+    background: white;
+
+    color: var(--dark);
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+.category-buttons button:hover {
+
+    border-color: var(--primary);
+
+    color: var(--primary);
+
+    transform: translateY(-3px);
+
+}
+
+.category-buttons button.active {
+
+    background: var(--primary);
+
+    border-color: var(--primary);
+
+    color: white;
+
+}
+
+@media(max-width:768px){
+
+.categories-page{
+
+padding:60px 0;
+
+}
+
+.categories-header h1{
+
+font-size:34px;
+
+}
+
+.category-buttons{
+
+padding:0 20px;
+
+gap:12px;
+
+}
+
+.category-buttons button{
+
+width:100%;
+
+justify-content:center;
+
+}
+
+}

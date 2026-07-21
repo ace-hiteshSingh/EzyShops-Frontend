@@ -1,0 +1,67 @@
+.product-details{
+
+display:flex;
+
+gap:50px;
+
+padding:50px;
+
+max-width:1200px;
+
+margin:auto;
+
+}
+
+.left{
+
+flex:1;
+
+}
+
+.left img{
+
+width:100%;
+
+border-radius:15px;
+
+}
+
+.right{
+
+flex:1;
+
+}
+
+.right h1{
+
+margin-bottom:10px;
+
+}
+
+.right h2{
+
+margin:20px 0;
+
+color:#0ea5e9;
+
+}
+
+.right button{
+
+margin-top:20px;
+
+padding:15px 30px;
+
+font-size:18px;
+
+cursor:pointer;
+
+border:none;
+
+background:#0ea5e9;
+
+color:white;
+
+border-radius:8px;
+
+}

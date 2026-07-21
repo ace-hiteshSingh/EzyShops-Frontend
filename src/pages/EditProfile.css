@@ -1,0 +1,135 @@
+.edit-profile {
+
+    min-height: 100vh;
+
+    padding: 80px 0;
+
+    background: var(--background);
+
+}
+
+.edit-container {
+
+    width: min(700px, 90%);
+
+    margin: auto;
+
+    background: white;
+
+    padding: 45px;
+
+    border-radius: 24px;
+
+    box-shadow: var(--shadow);
+
+}
+
+.edit-container h1 {
+
+    text-align: center;
+
+    color: var(--dark);
+
+    font-size: 40px;
+
+    margin-bottom: 35px;
+
+}
+
+.edit-container form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+.edit-container input,
+
+.edit-container textarea,
+
+.edit-container select {
+
+    width: 100%;
+
+    padding: 16px 18px;
+
+    border: 2px solid var(--border);
+
+    border-radius: 12px;
+
+    outline: none;
+
+    font-size: 16px;
+
+    transition: .3s;
+
+    font-family: inherit;
+
+}
+
+.edit-container input:focus,
+
+.edit-container textarea:focus,
+
+.edit-container select:focus {
+
+    border-color: var(--primary);
+
+}
+
+.edit-container button {
+
+    margin-top: 10px;
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+.edit-container button:hover {
+
+    background: var(--primary-dark);
+
+    transform: translateY(-2px);
+
+}
+
+@media(max-width:768px){
+
+.edit-profile{
+
+padding:50px 0;
+
+}
+
+.edit-container{
+
+padding:25px;
+
+}
+
+.edit-container h1{
+
+font-size:32px;
+
+}
+
+}
