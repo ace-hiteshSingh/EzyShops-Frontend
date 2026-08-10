@@ -1,47 +1,26 @@
 import api from "./api";
 
 export const loginUser = async (formData) => {
-
-  const response = await api.post(
-
-    "/auth/login",
-
-    formData
-
-  );
-
+  const response = await api.post("/auth/login", formData);
   return response.data;
-
 };
 
 export const registerUser = async (formData) => {
-
-  const response = await api.post(
-
-    "/auth/register",
-
-    formData
-
-  );
-
+  const response = await api.post("/auth/register", formData);
   return response.data;
-
 };
 
 export const getProfile = async () => {
-
-  const response = await api.get(
-
-    "/auth/profile"
-
-  );
-
+  const response = await api.get("/auth/profile");
   return response.data;
+};
 
+export const updateProfile = async (formData) => {
+  const response = await api.put("/users/profile", formData);
+  return response.data;
 };
 
 export const logoutUser = () => {
-
   localStorage.removeItem("token");
-
+  localStorage.removeItem("user");
 };

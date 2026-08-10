@@ -1,123 +1,106 @@
 import "./ProductCard.css";
-
 import {
   FaHeart,
   FaRegHeart,
   FaShoppingCart,
   FaStar,
+  FaCheck,
+  FaEye,
 } from "react-icons/fa";
-
 import { useNavigate } from "react-router-dom";
 
 function ProductCard({
   product,
-  cart,
-  wishlist,
+  cart = [],
+  wishlist = [],
   onAddToCart,
   onToggleWishlist,
 }) {
-
   const navigate = useNavigate();
 
   const isWishlisted = wishlist.some(
-    (item) => item.id === product.id
+    (item) => item.id === product.id || item.productId === product.id
   );
 
   const isInCart = cart.some(
-    (item) => item.id === product.id
+    (item) => item.id === product.id || item.productId === product.id
   );
 
-  const discount = Math.round(
-    ((product.oldPrice - product.price) /
-      product.oldPrice) *
-      100
-  );
+  const oldPrice = product.oldPrice || Math.round(product.price * 1.15);
+  const discount = Math.round(((oldPrice - product.price) / oldPrice) * 100);
 
   return (
-
-    <div className="product-card">
-
+    <div className="product-card glass-card">
       <div className="product-image">
-
         <img
           src={product.image}
           alt={product.name}
-          onClick={() =>
-            navigate(`/product/${product.id}`)
-          }
-          style={{ cursor: "pointer" }}
+          onClick={() => navigate(`/product/${product.id}`)}
+          loading="lazy"
         />
 
-        <span className="discount-badge">
-          -{discount}%
-        </span>
+        {discount > 0 && (
+          <span className="discount-badge">
+            -{discount}% OFF
+          </span>
+        )}
 
         <button
-          className="wishlist-btn"
-          onClick={() =>
-            onToggleWishlist(product)
-          }
+          className={`wishlist-btn ${isWishlisted ? "active" : ""}`}
+          onClick={() => onToggleWishlist(product)}
+          title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+          aria-label="Wishlist"
         >
-          {isWishlisted ? (
-            <FaHeart />
-          ) : (
-            <FaRegHeart />
-          )}
+          {isWishlisted ? <FaHeart className="heart-active" /> : <FaRegHeart />}
         </button>
 
+        <div className="quick-view-overlay" onClick={() => navigate(`/product/${product.id}`)}>
+          <span><FaEye /> Quick View</span>
+        </div>
       </div>
 
       <div className="product-content">
-
-        <p className="product-brand">
-          {product.brand}
-        </p>
-
-        <h3>{product.name}</h3>
-
-        <div className="rating">
-
-          <FaStar />
-
-          <span>{product.rating}</span>
-
-          <small>(0 Reviews)</small>
-
+        <div className="brand-rating-row">
+          <span className="product-brand">{product.brand || "Tech"}</span>
+          <div className="rating">
+            <FaStar className="star-icon" />
+            <span>{product.rating || 4.8}</span>
+            <small>({product.reviews || 42})</small>
+          </div>
         </div>
 
-        <div className="price-box">
+        <h3 className="product-title" onClick={() => navigate(`/product/${product.id}`)}>
+          {product.name}
+        </h3>
 
-          <h2>
+        <div className="price-box">
+          <h2 className="current-price">
             ₹{product.price.toLocaleString()}
           </h2>
-
-          <span>
-            ₹{product.oldPrice.toLocaleString()}
-          </span>
-
+          {oldPrice > product.price && (
+            <span className="old-price">
+              ₹{oldPrice.toLocaleString()}
+            </span>
+          )}
         </div>
 
         <button
-          className="cart-btn"
-          onClick={() =>
-            onAddToCart(product)
-          }
+          className={`cart-btn ${isInCart ? "added" : ""}`}
+          onClick={() => onAddToCart(product)}
         >
-
-          <FaShoppingCart />
-
-          {isInCart
-            ? "Added"
-            : "Add To Cart"}
-
+          {isInCart ? (
+            <>
+              <FaCheck /> Added to Cart
+            </>
+          ) : (
+            <>
+              <FaShoppingCart /> Add To Cart
+            </>
+          )}
         </button>
-
       </div>
-
     </div>
-
   );
-
 }
 
 export default ProductCard;

@@ -13,7 +13,7 @@ const heroData = {
   secondaryButton: "Explore Products",
 
   image:
-    "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200",
+    "/hero_showcase.png",
 
   stats: [
     {
